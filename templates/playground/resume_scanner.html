@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}Resume Scanner | Playground{% endblock %}
+
+{% block content %}
+<section id="banner" class="style2">
+  <div class="inner">
+    <header class="major">
+      <h1>Resume Fitment Scanner</h1>
+    </header>
+    <div class="content">
+      <p>Upload your resume and provide the job description (upload or paste) to get a GenAI-powered fitment score and improvement tips.</p>
+    </div>
+  </div>
+</section>
+
+<section id="app-view" class="wrapper">
+  <div class="inner" id="resume-form">
+    <!-- send to the route explicitly so forms don't rely on fragment-only action -->
+    <form method="POST" enctype="multipart/form-data" action="/playground/resume-scanner">
+      <div>
+        <label for="resume"><strong>Upload Resume (PDF, DOCX, or TXT):</strong></label><br>
+        <input type="file" name="resume" accept=".pdf,.docx,.txt" required>
+      </div>
+      <br>
+
+      <div>
+        <label for="job_description_file"><strong>Upload Job Description (optional):</strong></label><br>
+        <input type="file" name="job_description_file" accept=".pdf,.docx,.txt">
+      </div>
+      <p style="text-align: center;">— OR —</p>
+
+      <div>
+        <label for="job_description_text"><strong>Paste Job Description:</strong></label><br>
+        <textarea name="job_description_text" rows="6" placeholder="Paste the job description here..." style="width: 100%;"></textarea>
+      </div>
+      <br>
+
+      <label style="display:block; margin-bottom:8px;">
+        <input type="checkbox" name="use_genai" /> Use GenAI for suggestions
+      </label>
+
+      <button type="submit" class="button primary">Analyze Fitment</button>
+    </form>
+
+    {% if error %}
+      <hr>
+      <h3 style="color: red;">Error</h3>
+      <p>{{ error }}</p>
+
+    {% elif result %}
+      <hr>
+      <h3>Fitment Results</h3>
+
+      <p><strong>Resume File:</strong>
+        {# route sets top-level resume_filename, not result.resume_filename #}
+        {{ resume_filename or (result.diagnostics.resume_snippet if result and result.diagnostics else "No resume filename available") }}
+      </p>
+
+      <p><strong>Job Description Source:</strong>
+        {# show file name if uploaded, otherwise the source label the route provides #}
+        {% if jd_filename %}
+          Uploaded File — {{ jd_filename }}
+        {% else %}
+          {{ jd_source_label or "Pasted Text" }}
+        {% endif %}
+      </p>
+
+      <p><strong>Fitment Score:</strong>
+        {% if result and result.score is not none %}
+          {{ result.score }}%
+        {% else %}
+          N/A
+        {% endif %}
+      </p>
+
+      <p><strong>Insights:</strong></p>
+
+      <div class="insights-block" style="text-align:left; color:inherit; padding:0.25rem 0 1rem 0;">
+        {% if result and result.suggestions %}
+          {# split into lines, render hyphen-prefixed lines as list items #}
+          {% set lines = result.suggestions.splitlines() %}
+          <ul style="margin-left:1.1rem; line-height:1.7; list-style: disc;">
+            {% for line in lines %}
+              {% set l = line.strip() %}
+              {% if not l %}
+                {# skip empty lines #}
+              {% elif l.startswith('-') %}
+                {# remove leading '-' and drop any raw markdown '**' marks #}
+                <li>{{ (l[1:].strip()) | replace('**', '') }}</li>
+              {% else %}
+                {# treat other lines as list items too (keeps things compact) #}
+                <li>{{ l | replace('**', '') }}</li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% else %}
+          <em>No insights available.</em>
+        {% endif %}
+      </div>
+
+
+
+      <h4>Common skills:</h4>
+      {% if result and result.common_skills %}
+        <ul>
+          {% for s in result.common_skills %}
+            <li>{{ s }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p><em>No common skills detected.</em></p>
+      {% endif %}
+
+      {% if result.diagnostics %}
+        <details style="margin-top: 1rem; background: transparent; color: inherit;">
+          <summary style="cursor: pointer; font-weight: 600; color: inherit;">
+            Diagnostics (click to expand)
+          </summary>
+
+          <div style="margin-top: 0.5rem; padding: 0.75rem; background: transparent; color: inherit; border-radius: 6px; white-space: pre-wrap; line-height: 1.5; border: 1px solid rgba(255,255,255,0.1);">
+            <p><strong>Resume text length:</strong> {{ result.diagnostics.resume_text_len }}</p>
+            <p><strong>Resume summary:</strong><br>
+              {{ result.diagnostics.resume_snippet }}
+            </p>
+            <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 0.75rem 0;">
+            <p><strong>JD text length:</strong> {{ result.diagnostics.jd_text_len }}</p>
+            <p><strong>JD summary:</strong><br>
+              {{ result.diagnostics.jd_snippet }}
+            </p>
+          </div>
+        </details>
+      {% endif %}
+    {% endif %}
+
+  </div> {# close .inner #}
+</section> {# close section #}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.location.hash === "#resume-form") {
+      const el = document.getElementById("resume-form");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  });
+</script>
+{% endblock %}

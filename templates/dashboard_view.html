@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} | Dashboard{% endblock %}
+
+{% block header %}
+<header id="header" class="alt style2">
+  <a href="/" class="logo"><strong>Shamim</strong> <span>Portfolio</span></a>
+  <nav><a href="#menu">Menu</a></nav>
+</header>
+{% endblock %}
+
+{% block content %}
+
+<!-- Banner -->
+<section id="banner" class="style2">
+  <div class="inner">
+    <span class="image">
+      <img src="{{ url_for('static', filename='images/banner.jpg') }}" alt="Banner" />
+    </span>
+    <header class="major">
+      <h1>{{ title }}</h1>
+    </header>
+    <div class="content">
+      <p>{{ description }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Embedded Dashboard -->
+<section id="one">
+  <div class="inner">
+    <header class="major">
+      <h2>Open In Looker Studio</h2>
+    </header>
+    <p>
+      This dashboard cannot be embedded here because viewing on external websites is disabled by the report owner.
+      Please open it directly in Looker Studio.
+    </p>
+    <ul class="actions">
+      <li><a href="{{ primary_url }}" target="_blank" rel="noopener noreferrer" class="button primary">Open in Looker Studio</a></li>
+    </ul>
+  </div>
+</section>
+
+{% endblock %}

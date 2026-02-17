@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Document Query | Playground{% endblock %}
+
+{% block content %}
+<section id="banner" class="style2">
+  <div class="inner">
+    <header class="major">
+      <h1>Query Any Document</h1>
+    </header>
+    <div class="content">
+      <p>Upload one or more documents and ask your question. Get GenAI-powered answers from your combined document content.</p>
+    </div>
+  </div>
+</section>
+
+<section id="app-view" class="wrapper">
+  <div class="inner" id="query-form">
+    <form method="POST" enctype="multipart/form-data" action="/playground/document-query#query-form">
+      <div>
+        <label for="pdf"><strong>Upload Documents:</strong></label><br>
+        <input type="file" name="documents" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt" multiple>
+        <small>You can upload multiple files. Uploading new files will replace the current document set.</small>
+      </div>
+      <br>
+
+      {% if uploaded_filenames %}
+        <div style="margin-bottom: 1rem;">
+          <p><strong>Current documents:</strong> {{ uploaded_filenames | join(', ') }}</p>
+          <button type="submit" class="button small" name="clear_documents" value="1" formnovalidate>Clear Documents</button>
+        </div>
+      {% endif %}
+
+      <div>
+        <label for="question"><strong>Your Question:</strong></label><br>
+        <input type="text" name="question" placeholder="Type your question here..." required style="width: 100%;" value="{{ question_value or '' }}">
+      </div>
+      <br>
+      <button type="submit" class="button primary">Ask Now</button>
+    </form>
+
+    {% if error %}
+      <hr>
+      <h3 style="color: red;">Error</h3>
+      <p>{{ error }}</p>
+    {% endif %}
+
+    {% if answer %}
+      <hr>
+      <h3>Answer:</h3>
+      <p><strong>Files:</strong>
+        {% if uploaded_filenames %}
+          {{ uploaded_filenames | join(', ') }}
+        {% else %}
+          No files uploaded.
+        {% endif %}
+      </p>
+      <p><strong>Question:</strong> {{ question_value }}</p>
+      <p><strong>Response:</strong></p>
+      <div style="white-space: pre-wrap;">{{ answer }}</div>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.location.hash === "#query-form") {
+      const el = document.getElementById("query-form");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Projects{% endblock %}
+
+{% block header %}
+<header id="header" class="alt style2">
+  <a href="/" class="logo"><strong>Shamim</strong> <span>Portfolio</span></a>
+  <nav><a href="#menu">Menu</a></nav>
+</header>
+{% endblock %}
+
+{% block content %}
+
+<!-- Banner -->
+<section id="banner" class="style2">
+  <div class="inner">
+    <span class="image">
+      <img src="{{ url_for('static', filename='images/banner.jpg') }}" alt="Banner" />
+    </span>
+    <header class="major">
+      <h1>Projects</h1>
+    </header>
+    <div class="content">
+      <p>End-to-end projects using real-world data.<br />Interactive notebooks rendered as HTML — graphs, tables, and togglable code included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- One -->
+<section id="one">
+  <div class="inner">
+    <header class="major">
+      <h2>Featured Projects</h2>
+    </header>
+    <p>Combining Python, pandas, scikit-learn, and deep learning tools to explore and solve high-interest problems — in a fully explorable, shareable format.</p>
+  </div>
+</section>
+
+<!-- Two -->
+<section id="two" class="spotlights">
+  {% for slug, project in projects.items() %}
+  <section>
+    <a href="{{ url_for('projects.project_detail', slug=slug) }}" class="image narrow">
+      <img src="{{ url_for('static', filename=project.image) }}" alt="{{ project.title }}" data-position="center center" />
+    </a>
+    <div class="content">
+      <div class="inner">
+        <header class="major">
+          <h3>{{ project.title }}</h3>
+        </header>
+        <p>{{ project.description }}</p>
+        <ul class="actions">
+          <li><a href="{{ url_for('projects.project_detail', slug=slug) }}" class="button">View Project</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+</section>
+
+
+<!-- More Coming -->
+<section id="three">
+  <div class="inner">
+    <header class="major">
+      <h2>More in Progress</h2>
+    </header>
+    <p>New projects on generative AI, image classification, and economic modeling coming soon.</p>
+  </div>
+</section>
+
+{% endblock %}

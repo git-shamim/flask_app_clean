@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboards{% endblock %}
+
+{% block header %}
+<header id="header" class="alt style2">
+  <a href="/" class="logo"><strong>Shamim</strong> <span>Portfolio</span></a>
+  <nav><a href="#menu">Menu</a></nav>
+</header>
+{% endblock %}
+
+{% block content %}
+
+<!-- Banner -->
+<section id="banner" class="style2">
+  <div class="inner">
+    <span class="image">
+      <img src="{{ url_for('static', filename='images/banner.jpg') }}" alt="Banner" />
+    </span>
+    <header class="major">
+      <h1>Dashboards</h1>
+    </header>
+    <div class="content">
+      <p>Explore interactive analysis of global search behavior from Google Trends.<br />Focused on international top terms, topic momentum, and cross-country interest patterns.</p>
+    </div>
+  </div>
+</section>
+
+<!-- One -->
+<section id="one">
+  <div class="inner">
+    <header class="major">
+      <h2>Featured Dashboard</h2>
+    </header>
+    <p>This dashboard tracks international top search terms and helps compare trend movement across markets and categories.</p>
+  </div>
+</section>
+
+<!-- Two: Dashboards List -->
+<section id="two" class="spotlights">
+  {% for slug, dashboard in dashboards.items() %}
+  <section>
+    <a href="{{ url_for('dashboards.dashboard_view', dashboard_name=slug) }}" class="image narrow">
+      <img src="{{ url_for('static', filename=dashboard.image) }}" alt="{{ dashboard.title }}" />
+    </a>
+    <div class="content">
+      <div class="inner">
+        <header class="major">
+          <h3>{{ dashboard.title }}</h3>
+        </header>
+        <p>{{ dashboard.description }}</p>
+        <ul class="actions">
+          <li><a href="{{ url_for('dashboards.dashboard_view', dashboard_name=slug) }}" class="button">View Dashboard</a></li>
+          <li><a href="{{ dashboard.primary_url }}" target="_blank" rel="noopener noreferrer" class="button">Open in Looker Studio</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+</section>
+
+
+{% endblock %}

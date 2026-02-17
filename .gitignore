@@ -1,0 +1,23 @@
+# ignore Python virtual environments
+venv-flask/
+.venv/
+venv/
+.venv_broken_*/
+
+__pycache__/
+*.py[cod]
+*.pyc
+.env
+*.db
+.DS_Store
+.idea/
+*.iml
+*.swp
+
+# ignore SQLite fallback
+instance/
+
+# SQLite runtime
+/instance/local.db
+/scripts/app.db
+/app.db

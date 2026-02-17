@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Calorie Estimator | Playground{% endblock %}
+
+{% block content %}
+<section id="banner" class="style2">
+  <div class="inner">
+    <header class="major">
+      <h1>Food Calorie Estimator</h1>
+    </header>
+    <div class="content">
+      <p>Upload a food image and get calorie estimates, health evaluations, and suggestions to make your meal better.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrapper" id="calorie-form">
+  <div class="inner">
+    <form method="POST" enctype="multipart/form-data" action="/playground/food-calorie-estimator">
+      <div>
+        <label for="image"><strong>Upload Food Image:</strong></label><br>
+        <input type="file" name="image" accept=".jpg,.jpeg,.png" required>
+      </div>
+      <br>
+      <div>
+        <label><strong>Food Name (optional):</strong></label><br>
+        <input type="text" name="manual_food_name" placeholder="e.g. Chicken Biryani" style="width: 100%;">
+      </div>
+      <br>
+      <div>
+        <label><strong>Cuisine/Context Hint (optional):</strong></label><br>
+        <input type="text" name="cuisine_hint" placeholder="e.g. Indian, biryani-style rice, spicy curry" style="width: 100%;">
+      </div>
+      <br>
+      <button type="submit" class="button primary">Estimate Now</button>
+    </form>
+
+    {% if result %}
+      <hr>
+      {% if result.error %}
+        <p><strong>Error:</strong> {{ result.error }}</p>
+      {% else %}
+        <p><strong>File:</strong> {{ uploaded_filename }}</p>
+        {% if result.detection %}
+          <p><strong>Detection:</strong> {{ result.detection }}</p>
+        {% endif %}
+        {% if result.caption %}
+          <p><strong>Image Caption:</strong> {{ result.caption }}</p>
+        {% endif %}
+        {% if result.imagenet_top_labels %}
+          <p><strong>Top Visual Labels:</strong> {{ result.imagenet_top_labels }}</p>
+        {% endif %}
+        {% if result.food_name %}
+          <h3>🍽️ Food: {{ result.food_name }}</h3>
+        {% endif %}
+        {% if result.calories %}
+          <h4>🔥 Calorie Breakdown</h4>
+          <p style="white-space: pre-wrap;">{{ result.calories }}</p>
+        {% endif %}
+
+        {% if result.health_eval %}
+          <h4>❤️ Health Evaluation</h4>
+          <p style="white-space: pre-wrap;">{{ result.health_eval }}</p>
+        {% endif %}
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

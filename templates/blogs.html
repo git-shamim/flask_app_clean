@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Blogs{% endblock %}
+
+{% block header %}
+<header id="header" class="alt style2">
+  <a href="/" class="logo"><strong>Shamim</strong> <span>Portfolio</span></a>
+  <nav><a href="#menu">Menu</a></nav>
+</header>
+{% endblock %}
+
+{% block content %}
+
+<!-- Banner -->
+<section id="banner" class="style2">
+  <div class="inner">
+    <span class="image">
+      <img src="{{ url_for('static', filename='images/banner.jpg') }}" alt="Banner" />
+    </span>
+    <header class="major">
+      <h1>Blogs</h1>
+    </header>
+    <div class="content">
+      <p>My reflections on Statistical tools, Machine Learning and AI.<br />Each post documents key concepts, lessons, and results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- One -->
+<section id="one">
+  <div class="inner">
+    <header class="major">
+      <h2>Featured Articles</h2>
+    </header>
+    <p>Making the Complex Simple. These blogs document both the successes and failures I’ve learned from.</p>
+  </div>
+</section>
+
+<!-- Two: Dynamic Blog Cards -->
+<section id="two" class="spotlights">
+  {% for blog in blogs %}
+  <section>
+    <a href="{{ url_for('blogs.blog_article', blog_slug=blog['slug']) }}" class="image narrow">
+      <img src="{{ url_for('static', filename=blog['image']) }}" alt="{{ blog['title'] }}" data-position="center center" />
+    </a>
+    <div class="content">
+      <div class="inner">
+        <header class="major">
+          <h3>{{ blog['title'] }}</h3>
+        </header>
+        <p>{{ blog['description'] }}</p>
+        <ul class="actions">
+          <li><a href="{{ url_for('blogs.blog_article', blog_slug=blog.slug) }}" class="button">Read More</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+</section>
+
+<!-- More to Come Section -->
+<section id="three">
+  <div class="inner">
+    <header class="major">
+      <h2>More Coming Soon</h2>
+    </header>
+    <p>New blog posts are in the works — from GenAI experiments to platform playbooks, stay tuned for more practical product and data insights.</p>
+  </div>
+</section>
+
+{% endblock %}

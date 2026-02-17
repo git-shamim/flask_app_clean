@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Playground{% endblock %}
+
+{% block header %}
+<header id="header" class="alt style2">
+  <a href="/" class="logo"><strong>Shamim</strong> <span>Portfolio</span></a>
+  <nav><a href="#menu">Menu</a></nav>
+</header>
+{% endblock %}
+
+{% block content %}
+
+<!-- Banner -->
+<section id="banner" class="style2">
+  <div class="inner">
+    <span class="image">
+      <img src="{{ url_for('static', filename='images/banner.jpg') }}" alt="Banner" />
+    </span>
+    <header class="major">
+      <h1>Playground</h1>
+    </header>
+    <div class="content">
+      <p>Experiment zone for AI/ML demos and prototypes.<br />Test ideas. Break things. Learn fast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- One -->
+<section id="one">
+  <div class="inner">
+    <header class="major">
+      <h2>Interactive Experiments</h2>
+    </header>
+    <p>Explore prototypes, test models in action, or interact with micro-projects. Each playground is a step toward bigger, production-ready solutions.</p>
+  </div>
+</section>
+
+<!-- Two: Projects -->
+<section id="two" class="spotlights">
+
+  <!-- Document Query App -->
+  <section>
+    <a href="{{ url_for('document_query_bp.document_query') }}" class="image narrow">
+      <img src="{{ url_for('static', filename='images/playground/playground3.jpg') }}" alt="Document Query Chatbot" data-position="center center" />
+    </a>
+    <div class="content">
+      <div class="inner">
+        <header class="major">
+          <h3>Query Any Document (GenAI Chatbot)</h3>
+        </header>
+        <p>Upload PDFs or DOCs and ask questions. A GenAI chatbot will extract, summarize, and respond. Useful for legal, research, or support documents.</p>
+        <ul class="actions">
+          <li><a href="{{ url_for('document_query_bp.document_query') }}" class="button">Try Now</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume Scanner -->
+  <section>
+    <a href="{{ url_for('playground_bp.playground_project', project_name='resume-scanner') }}" class="image narrow">
+      <img src="{{ url_for('static', filename='images/playground/playground4.jpg') }}" alt="Resume Scanner" data-position="center center" />
+    </a>
+    <div class="content">
+      <div class="inner">
+        <header class="major">
+          <h3>Resume Scanner with Fitment Insights (GenAI + NLP)</h3>
+        </header>
+        <p>Upload your resume and job description to get a match score, feedback on missing skills, and tips to improve your job fitment.</p>
+        <ul class="actions">
+          <li><a href="{{ url_for('playground_bp.playground_project', project_name='resume-scanner') }}" class="button">Try Now</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Food Calorie Estimator -->
+  <section>
+    <a href="{{ url_for('playground_bp.playground_project', project_name='food-calorie-estimator') }}" class="image narrow">
+      <img src="{{ url_for('static', filename='images/playground/playground5.jpg') }}" alt="Food Calorie Estimator" data-position="center center" />
+    </a>
+    <div class="content">
+      <div class="inner">
+        <header class="major">
+          <h3>Food Calorie Estimator (Image Recognition + Regression)</h3>
+        </header>
+        <p>Upload a food image and get predictions on what it is, how many calories it contains, and get GenAI-backed dietary tips instantly.</p>
+        <ul class="actions">
+          <li><a href="{{ url_for('playground_bp.playground_project', project_name='food-calorie-estimator') }}" class="button">Try Now</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<!-- More to Come -->
+<section id="three">
+  <div class="inner">
+    <header class="major">
+      <h2>More Experiments Ahead</h2>
+    </header>
+    <p>From LLM playgrounds to anomaly detection — this section will evolve as I keep building new demos.</p>
+  </div>
+</section>
+
+{% endblock %}
