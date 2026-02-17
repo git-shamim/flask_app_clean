@@ -1,5 +1,11 @@
 import os
-from dotenv import load_dotenv
+
+try:
+    from dotenv import load_dotenv
+except ModuleNotFoundError:
+    # Keep startup resilient even if python-dotenv is unavailable.
+    def load_dotenv(*args, **kwargs):
+        return False
 
 # Always load .env when running locally
 load_dotenv()
