@@ -23,9 +23,11 @@ COPY requirements*.txt ./
 RUN pip install --upgrade pip \
  && pip install --no-cache-dir -r requirements.txt
 
-# ─── Download SpaCy Model + Preload HF Model Before Code Copy ──────────────
-# This allows caching even if app code changes
-RUN python -m spacy download en_core_web_sm
+# ─── Download SpaCy Model (only if spaCy is installed) ─────────────────────
+# Keeps build compatible even when minimal requirements are used.
+RUN python -c "import importlib.util, subprocess, sys; \
+spec = importlib.util.find_spec('spacy'); \
+sys.exit(subprocess.call([sys.executable, '-m', 'spacy', 'download', 'en_core_web_sm']) if spec else 0)"
 
 # ─── Copy Application Code ──────────────────────────────────────────────────
 COPY . .
