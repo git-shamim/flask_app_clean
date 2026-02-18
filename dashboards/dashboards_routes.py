@@ -6,15 +6,15 @@ dashboards_data = {
     "google-trends-international-top-terms": {
         "title": "Google Trends: International Top Terms",
         "description": "Interactive view of top global search terms and trend momentum across countries and topics.",
-        "primary_url": "https://lookerstudio.google.com/reporting/fdda29be-785c-42a1-82e3-74e5d281936c",
-        "embed_url": "https://lookerstudio.google.com/embed/reporting/fdda29be-785c-42a1-82e3-74e5d281936c",
+        "primary_url": "https://lookerstudio.google.com/reporting/5a305dc4-6055-4c99-83ff-9bc1e795e3c9",
+        "embed_url": "https://lookerstudio.google.com/embed/reporting/5a305dc4-6055-4c99-83ff-9bc1e795e3c9",
         "image": "images/dashboards/google_search.jpg"
     },
     "bitcoin-dashboard": {
         "title": "Bitcoin Dashboard",
         "description": "Track Bitcoin trends and market signals through an interactive Looker Studio dashboard.",
-        "primary_url": "https://lookerstudio.google.com/reporting/1d266ea0-65d4-4cbb-b38a-70ed1b02a5fe",
-        "embed_url": "https://lookerstudio.google.com/embed/reporting/1d266ea0-65d4-4cbb-b38a-70ed1b02a5fe",
+        "primary_url": "https://lookerstudio.google.com/reporting/f5e631f8-0b39-4c7c-8023-697766792f39",
+        "embed_url": "https://lookerstudio.google.com/embed/reporting/f5e631f8-0b39-4c7c-8023-697766792f39",
         "image": "images/dashboards/crypto.jpg"
     }
 }
